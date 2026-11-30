@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project M9</title>
+</head>
+
+<body style="background-color: #E6E5DF; margin:0;" onload="setCoins()">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin:0; background-color: red">
+        <h1 style="margin: 10px;">Project M9</h1>
+        <div class="align-items" style="display: flex; align-items: center ;">
+            <div class="coins-container" style="height: 100px; padding: 10px; display: flex; background-color: aqua; ">
+                <h1 id="coins" style="margin-top: 35px; margin-right: 20px; margin-left: 20px;">  0 </h1> 
+                <img src="coin.png" style="height:50px; width:50px; margin-top:25px">
+            </div>  
+            <img src="logo-utwente.png" style="height: 100px; padding: 10px; background-color: green;">
+        </div>
+    </div>
+   
+    <!-- Pros & Cons-->
+    <div class = "container">
+        <div class="box">
+            <input type = "text" id="pro1" placeholder="Pro 1">
+        </div>
+        <div class="box">
+            <input type = "text" id="con1" placeholder="Con 1">
+        </div>
+        <div class="box">
+            <input type = "text" id="pro2" placeholder="Pro 2">
+        </div>
+        <div class="box">
+            <input type = "text" id="con2" placeholder="Con 2">
+        </div>
+        <div class="box">
+            <input type = "text" id="pro3" placeholder="Pro 3">
+        </div>
+        <div class="box">
+            <input type = "text" id="con3" placeholder="Con 3">
+        </div>
+    </div> 
+</body>
+
+<style>
+   .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+    gap: 10px; 
+  }
+  
+  .columns {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .box {
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 50px;
+  }
+  h2 {
+    margin-left:10px;
+  }
+</style>
+
+<script>
+    // Initialize current coins
+    let currentCoins = 0; 
+    let charachter = [,,,,,] // [hat, hair, color, shirt, pants, shoes]
+
+    function upCoins(){
+        currentCoins += coinsExercise;
+        document.getElementById("coins").innerHTML = ` ${currentCoins}`;
+    }
+
+    function setCoins() {
+        const URL = window.location.href;
+        currentCoins = URL.split("?")[1];
+        document.getElementById("coins").innerHTML = ` ${currentCoins}`;
+    }
+
+    function moveToNextPage() {
+        // Go to the next page if all answers are correct, after a 3 second delay with the current coins in the URL
+        if (allCorrect) {
+            setTimeout(() => {
+            window.location.href = `project-researchplan.html?${currentCoins}`;
+            }, 3000);
+        }
+    }
+
+    function changeClothing (type) {
+        type = document.getElementById(type)
+    }
+</script>
+</html>
